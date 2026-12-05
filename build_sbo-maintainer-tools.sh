@@ -44,12 +44,12 @@ rm -rf /var/lib/slackpkg/*
 SBO_RELEASE_VERSION="15.0-20261128.1"
 wget -O - "https://github.com/SlackBuildsOrg/slackbuilds/tarball/$SBO_RELEASE_VERSION" | tar xz
 
-SBO_MAINTAINER_TOOLS_VERSION="0.9.10"
+SBO_MAINTAINER_TOOLS_VERSION="0.9.11"
 
 export TAG=_aclemons
 export VERSION="$SBO_MAINTAINER_TOOLS_VERSION"
 export DOWNLOAD="https://slackware.uk/~urchlay/repos/sbo-maintainer-tools/snapshot/sbo-maintainer-tools-$VERSION.tar.gz"
-export MD5SUM="9bf3d780c8d146a7beaaa81545b639eb"
+export MD5SUM="3152f1c221fbfcaa409140e117d3a51d"
 export PKGTYPE=txz
 (
   cd SlackBuildsOrg-slackbuilds-*
