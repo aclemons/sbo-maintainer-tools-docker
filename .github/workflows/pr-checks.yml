@@ -34,6 +34,13 @@ jobs:
 
           rm -rf SlackBuildsOrg-slackbuilds-*
 
+      # credential persistence was disabled in the checkout step
+      - name: Configure git credentials for push.
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git remote set-url origin "https://x-access-token:$GITHUB_TOKEN@github.com/$GITHUB_REPOSITORY.git"
+
       - name: Push back updated version and md5sum.
         uses: stefanzweifel/git-auto-commit-action@d0b01107b5db882071f96de5dd4b54961ea93f4c # v7.2.1
         with:
