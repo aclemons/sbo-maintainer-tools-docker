@@ -1,11 +1,11 @@
-FROM aclemons/slackware:15.0@sha256:4934bb6e2b0c73948e48fb101385bf44c3185f383b6c17af3be0d9145ebfea69 AS build-sbo-maintainer-tools
+FROM aclemons/slackware:15.0@sha256:d4690a6a917b1ee4ee059a58e9cf47de1c710ee8e491a52227d5961dc114d85d AS build-sbo-maintainer-tools
 COPY build_sbo-maintainer-tools.sh /
 ARG TARGETARCH
 RUN archwrapper="" && \
     if [ "$TARGETARCH" = "386" ] ; then archwrapper="linux32" ; fi && \
     $archwrapper ./build_sbo-maintainer-tools.sh && rm /build_sbo-maintainer-tools.sh
 
-FROM aclemons/slackware:15.0@sha256:4934bb6e2b0c73948e48fb101385bf44c3185f383b6c17af3be0d9145ebfea69
+FROM aclemons/slackware:15.0@sha256:d4690a6a917b1ee4ee059a58e9cf47de1c710ee8e491a52227d5961dc114d85d
 RUN --mount=type=bind,from=build-sbo-maintainer-tools,source=/tmp,target=/pkgs \
     installpkg /pkgs/*.txz
 
